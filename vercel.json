@@ -1,5 +1,22 @@
 {
+  "cleanUrls": true,
   "rewrites": [
     { "source": "/submit-appointment", "destination": "/api/submit-appointment" }
+  ],
+  "redirects": [
+    { "source": "/contact", "destination": "/#contact", "permanent": true },
+    { "source": "/for-patients/patient-resources", "destination": "/patient-resources", "permanent": true },
+    { "source": "/for-patients/blog", "destination": "/", "permanent": false },
+    { "source": "/blog/:slug*", "destination": "/", "permanent": false },
+    { "source": "/service-categories/:slug*", "destination": "/services", "permanent": true },
+    { "source": "/services/surgically-facilitated-ortho-treatment", "destination": "/services#sfot", "permanent": true },
+    { "source": "/services/surgically-facilitated-orthodontic-treatment", "destination": "/services#sfot", "permanent": true },
+    { "source": "/services/placement-planning-of-max-expansion-devices", "destination": "/services#marpe", "permanent": true },
+    { "source": "/services/placement-planning-of-maxillary-expansion-devices", "destination": "/services#marpe", "permanent": true },
+    { "source": "/services/microsurgical-soft-tissue-procedures-2", "destination": "/services#microsurgical-soft-tissue-procedures", "permanent": true },
+    { "source": "/services/pinhole-surgical-technique-2", "destination": "/services#pinhole-surgical-technique", "permanent": true },
+    { "source": "/services/periodontal-laser-therapy-in-san-diego-ca", "destination": "/services#periodontal-laser-therapy", "permanent": true },
+    { "source": "/services/sedation-options", "destination": "/services#iv-sedation", "permanent": true },
+    { "source": "/services/:slug", "destination": "/services#:slug", "permanent": true }
   ]
 }

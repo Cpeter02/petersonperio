@@ -4,6 +4,11 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Refer a Patient | Peterson Periodontics</title>
+  <meta name="description" content="Referring doctors: send a patient to Peterson Periodontics in San Diego with our online referral form."/>
+  <link rel="canonical" href="https://www.petersonperio.com/referral"/>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  <meta property="og:title" content="Refer a Patient | Peterson Periodontics"/>
+  <meta property="og:image" content="https://www.petersonperio.com/staff.jpeg"/>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -263,7 +268,7 @@
 </div>
 
 <footer>
-  <span class="footer-copy">© Peterson Periodontics 2025</span>
+  <span class="footer-copy">© Peterson Periodontics <span class="js-year">2026</span></span>
   <span class="footer-contact">
     <a href="tel:+16192982322">(619) 298-2322</a> &nbsp;·&nbsp;
     <a href="mailto:info@petersonperio.com">info@petersonperio.com</a> &nbsp;·&nbsp;
@@ -375,5 +380,6 @@
     }
   });
 </script>
+<script>document.querySelectorAll('.js-year').forEach(el => el.textContent = new Date().getFullYear());</script>
 </body>
 </html>
