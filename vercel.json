@@ -23,21 +23,6 @@
       "permanent": true
     },
     {
-      "source": "/blog/enhancing-oral-health-the-role-of-allografts-in-recession-treatment",
-      "destination": "/blog",
-      "permanent": false
-    },
-    {
-      "source": "/blog/unlocking-smiles-exploring-surgically-facilitated-orthodontic-treatment",
-      "destination": "/blog",
-      "permanent": false
-    },
-    {
-      "source": "/blog/welcome-to-peterson-periodontics",
-      "destination": "/blog",
-      "permanent": false
-    },
-    {
       "source": "/service-categories/:slug*",
       "destination": "/services",
       "permanent": true
