@@ -1,7 +1,7 @@
 ---
 title: Gum Grafting Under a Microscope: A Gentler Way to Treat Gum Recession
 date: 2026-12-18
-description: How Dr. Peterson treats gum recession in San Diego with donor tissue and a surgical microscope, for a less invasive graft and a more comfortable recovery.
+description: How Peterson Periodontics treats gum recession in San Diego with donor tissue grafts and a surgical microscope, for a less invasive graft and a more comfortable recovery.
 author: Dr. Christopher Peterson
 ---
 If your teeth have started to look longer, or a cold drink makes one of them ache, your gums may be pulling back. Gum recession is common, and it tends to get worse slowly over time. The good news is that it can be treated, and treatment has become much gentler than many people expect.
@@ -26,9 +26,9 @@ A gum graft adds healthy tissue where the gum has thinned or receded. It covers 
 
 Traditional grafting takes a piece of tissue from the roof of your mouth. That means two surgical sites: the area being treated and the palate the tissue came from. For many people, the palate is the sorest part of recovery.
 
-## Why Dr. Peterson uses donor tissue
+## Why we use donor tissue
 
-For most grafts, Dr. Peterson uses an **acellular dermal matrix**, a carefully processed donor tissue that serves as a framework for your own gum to grow into. Because nothing is taken from the roof of your mouth, there is only one area to heal.
+For most grafts, Dr. Peterson and Dr. Hunt use an **acellular dermal matrix**, a carefully processed donor tissue that serves as a framework for your own gum to grow into. Because nothing is taken from the roof of your mouth, there is only one area to heal.
 
 ## Why a microscope makes a difference
 
