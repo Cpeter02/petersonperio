@@ -1,23 +1,27 @@
-import { Resend } from 'resend';
-
-const resend = new Resend(process.env.RESEND_API_KEY);
+import { readSubmission, sendEmail, clean, isEmail, escapeHtml as e } from './_shared.js';
 
 export default async function handler(request) {
-  if (request.method !== 'POST') {
-    return Response.json({ error: 'Method not allowed' }, { status: 405 });
-  }
+  const { data, response } = await readSubmission(request);
+  if (response) return response;
 
-  const { firstName, lastName, email, phone, date, time, message } = await request.json();
+  const firstName = clean(data.firstName, 80);
+  const lastName  = clean(data.lastName, 80);
+  const email     = clean(data.email, 254);
+  const phone     = clean(data.phone, 40);
+  const date      = clean(data.date, 20);
+  const time      = clean(data.time, 40);
+  const message   = clean(data.message, 3000, { multiline: true });
 
   if (!firstName || !lastName || !email) {
     return Response.json({ success: false, error: 'Please fill in all required fields.' }, { status: 400 });
   }
+  if (!isEmail(email)) {
+    return Response.json({ success: false, error: 'Please enter a valid email address.' }, { status: 400 });
+  }
 
   try {
-    await resend.emails.send({
-      from: 'Peterson Periodontics <info@petersonperio.com>',
-      to: 'info@petersonperio.com',
-      reply_to: email,
+    await sendEmail({
+      replyTo: email,
       subject: `New Appointment Request — ${firstName} ${lastName}`,
       html: `
         <div style="font-family:Georgia,serif;max-width:600px;margin:0 auto;color:#2c2c28;">
@@ -27,12 +31,12 @@ export default async function handler(request) {
           </div>
           <div style="background:#f7f4ef;padding:36px;">
             <table style="width:100%;border-collapse:collapse;">
-              <tr><td style="padding:10px 0;border-bottom:1px solid #e8e4dc;color:#9c7d52;font-size:0.75rem;text-transform:uppercase;width:140px;">Patient Name</td><td style="padding:10px 0;border-bottom:1px solid #e8e4dc;">${firstName} ${lastName}</td></tr>
-              <tr><td style="padding:10px 0;border-bottom:1px solid #e8e4dc;color:#9c7d52;font-size:0.75rem;text-transform:uppercase;">Email</td><td style="padding:10px 0;border-bottom:1px solid #e8e4dc;"><a href="mailto:${email}" style="color:#9c7d52;">${email}</a></td></tr>
-              <tr><td style="padding:10px 0;border-bottom:1px solid #e8e4dc;color:#9c7d52;font-size:0.75rem;text-transform:uppercase;">Phone</td><td style="padding:10px 0;border-bottom:1px solid #e8e4dc;">${phone || '—'}</td></tr>
-              <tr><td style="padding:10px 0;border-bottom:1px solid #e8e4dc;color:#9c7d52;font-size:0.75rem;text-transform:uppercase;">Preferred Date</td><td style="padding:10px 0;border-bottom:1px solid #e8e4dc;">${date || '—'}</td></tr>
-              <tr><td style="padding:10px 0;border-bottom:1px solid #e8e4dc;color:#9c7d52;font-size:0.75rem;text-transform:uppercase;">Preferred Time</td><td style="padding:10px 0;border-bottom:1px solid #e8e4dc;">${time || '—'}</td></tr>
-              <tr><td style="padding:10px 0;color:#9c7d52;font-size:0.75rem;text-transform:uppercase;vertical-align:top;">Message</td><td style="padding:10px 0;line-height:1.6;">${message || '—'}</td></tr>
+              <tr><td style="padding:10px 0;border-bottom:1px solid #e8e4dc;color:#9c7d52;font-size:0.75rem;text-transform:uppercase;width:140px;">Patient Name</td><td style="padding:10px 0;border-bottom:1px solid #e8e4dc;">${e(firstName)} ${e(lastName)}</td></tr>
+              <tr><td style="padding:10px 0;border-bottom:1px solid #e8e4dc;color:#9c7d52;font-size:0.75rem;text-transform:uppercase;">Email</td><td style="padding:10px 0;border-bottom:1px solid #e8e4dc;"><a href="mailto:${e(email)}" style="color:#9c7d52;">${e(email)}</a></td></tr>
+              <tr><td style="padding:10px 0;border-bottom:1px solid #e8e4dc;color:#9c7d52;font-size:0.75rem;text-transform:uppercase;">Phone</td><td style="padding:10px 0;border-bottom:1px solid #e8e4dc;">${e(phone) || '—'}</td></tr>
+              <tr><td style="padding:10px 0;border-bottom:1px solid #e8e4dc;color:#9c7d52;font-size:0.75rem;text-transform:uppercase;">Preferred Date</td><td style="padding:10px 0;border-bottom:1px solid #e8e4dc;">${e(date) || '—'}</td></tr>
+              <tr><td style="padding:10px 0;border-bottom:1px solid #e8e4dc;color:#9c7d52;font-size:0.75rem;text-transform:uppercase;">Preferred Time</td><td style="padding:10px 0;border-bottom:1px solid #e8e4dc;">${e(time) || '—'}</td></tr>
+              <tr><td style="padding:10px 0;color:#9c7d52;font-size:0.75rem;text-transform:uppercase;vertical-align:top;">Message</td><td style="padding:10px 0;line-height:1.6;">${message ? e(message).replace(/\n/g, '<br>') : '—'}</td></tr>
             </table>
             <p style="margin-top:28px;font-size:0.78rem;color:#6b6b67;line-height:1.6;">* Reply directly to this email to contact the patient.</p>
           </div>

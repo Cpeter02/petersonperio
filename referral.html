@@ -263,6 +263,7 @@
     <strong style="color:var(--black);">Referral received!</strong><br/>
     Thank you for referring your patient to Peterson Periodontics. We will contact them promptly. If you have any questions please call <a href="tel:+16192982322">(619) 298-2322</a>.
   </div>
+  <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;"><label>Leave this field empty<input type="text" id="website" name="website" tabindex="-1" autocomplete="off"/></label></div>
   <button class="btn-submit" id="submit-btn">Submit Referral</button>
 
 </div>
@@ -315,6 +316,7 @@
   });
 
   // ── Form submit ──
+  const formStartedAt = Date.now();
   document.getElementById('submit-btn').addEventListener('click', async function() {
     const patientFirst    = document.getElementById('patientFirst').value.trim();
     const patientLast     = document.getElementById('patientLast').value.trim();
@@ -358,7 +360,7 @@
       const res = await fetch('/api/submit-referral', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ patientFirst, patientLast, patientPhone, patientDOB, referredFor: finalReferredFor, teeth, xray, referringDoctor, practiceName, doctorPhone, doctorEmail, comments })
+        body: JSON.stringify({ patientFirst, patientLast, patientPhone, patientDOB, referredFor: finalReferredFor, teeth, xray, referringDoctor, practiceName, doctorPhone, doctorEmail, comments, website: document.getElementById('website').value, _startedAt: formStartedAt })
       });
       const data = await res.json();
       if (data.success) {

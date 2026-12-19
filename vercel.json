@@ -1,22 +1,112 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/submit-appointment", "destination": "/api/submit-appointment" }
+    {
+      "source": "/submit-appointment",
+      "destination": "/api/submit-appointment"
+    }
   ],
   "redirects": [
-    { "source": "/contact", "destination": "/#contact", "permanent": true },
-    { "source": "/for-patients/patient-resources", "destination": "/patient-resources", "permanent": true },
-    { "source": "/for-patients/blog", "destination": "/", "permanent": false },
-    { "source": "/blog/:slug*", "destination": "/", "permanent": false },
-    { "source": "/service-categories/:slug*", "destination": "/services", "permanent": true },
-    { "source": "/services/surgically-facilitated-ortho-treatment", "destination": "/services#sfot", "permanent": true },
-    { "source": "/services/surgically-facilitated-orthodontic-treatment", "destination": "/services#sfot", "permanent": true },
-    { "source": "/services/placement-planning-of-max-expansion-devices", "destination": "/services#marpe", "permanent": true },
-    { "source": "/services/placement-planning-of-maxillary-expansion-devices", "destination": "/services#marpe", "permanent": true },
-    { "source": "/services/microsurgical-soft-tissue-procedures-2", "destination": "/services#microsurgical-soft-tissue-procedures", "permanent": true },
-    { "source": "/services/pinhole-surgical-technique-2", "destination": "/services#pinhole-surgical-technique", "permanent": true },
-    { "source": "/services/periodontal-laser-therapy-in-san-diego-ca", "destination": "/services#periodontal-laser-therapy", "permanent": true },
-    { "source": "/services/sedation-options", "destination": "/services#iv-sedation", "permanent": true },
-    { "source": "/services/:slug", "destination": "/services#:slug", "permanent": true }
+    {
+      "source": "/contact",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/for-patients/patient-resources",
+      "destination": "/patient-resources",
+      "permanent": true
+    },
+    {
+      "source": "/for-patients/blog",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/blog/:slug*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/service-categories/:slug*",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/services/surgically-facilitated-ortho-treatment",
+      "destination": "/services#sfot",
+      "permanent": true
+    },
+    {
+      "source": "/services/surgically-facilitated-orthodontic-treatment",
+      "destination": "/services#sfot",
+      "permanent": true
+    },
+    {
+      "source": "/services/placement-planning-of-max-expansion-devices",
+      "destination": "/services#marpe",
+      "permanent": true
+    },
+    {
+      "source": "/services/placement-planning-of-maxillary-expansion-devices",
+      "destination": "/services#marpe",
+      "permanent": true
+    },
+    {
+      "source": "/services/microsurgical-soft-tissue-procedures-2",
+      "destination": "/services#microsurgical-soft-tissue-procedures",
+      "permanent": true
+    },
+    {
+      "source": "/services/pinhole-surgical-technique-2",
+      "destination": "/services#pinhole-surgical-technique",
+      "permanent": true
+    },
+    {
+      "source": "/services/periodontal-laser-therapy-in-san-diego-ca",
+      "destination": "/services#periodontal-laser-therapy",
+      "permanent": true
+    },
+    {
+      "source": "/services/sedation-options",
+      "destination": "/services#iv-sedation",
+      "permanent": true
+    },
+    {
+      "source": "/services/:slug",
+      "destination": "/services#:slug",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.googleusercontent.com https://*.gstatic.com https://*.googleapis.com; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+        }
+      ]
+    }
   ]
 }

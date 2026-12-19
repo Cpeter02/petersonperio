@@ -891,6 +891,7 @@
     </div>
     <p class="form-notice">* Requested time is not final until you receive confirmation from our office. Please do not submit any Protected Health Information (PHI).</p>
     <div id="form-error" style="display:none;color:#c0392b;font-size:0.82rem;margin-bottom:12px;"></div>
+    <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;"><label>Leave this field empty<input type="text" id="website" name="website" tabindex="-1" autocomplete="off"/></label></div>
     <button id="submit-btn" type="submit" class="btn btn-dark" style="width:100%;padding:16px;font-size:0.78rem;cursor:pointer;border:none;">Send Request</button>
   </div>
 </div>
@@ -996,6 +997,7 @@
   });
 
   // Form submit — sends to Node.js server
+  const formStartedAt = Date.now();
   const submitBtn = document.getElementById('submit-btn');
   const formError = document.getElementById('form-error');
 
@@ -1023,7 +1025,7 @@
       const res = await fetch('/api/submit-appointment', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ firstName, lastName, email, phone, date, time, message }),
+        body: JSON.stringify({ firstName, lastName, email, phone, date, time, message, website: document.getElementById('website').value, _startedAt: formStartedAt }),
       });
       const data = await res.json();
 
