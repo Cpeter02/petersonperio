@@ -2,6 +2,7 @@
 title: Enhancing Oral Health: The Role of Allografts in Recession Treatment
 date: 2024-04-22
 description: How allografts, including acellular dermal matrices, help treat gum recession by supporting new gum tissue without a second surgical site.
+author: Peterson Periodontics
 ---
 ## Introduction
 

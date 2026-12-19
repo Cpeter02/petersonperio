@@ -2,6 +2,7 @@
 title: Welcome to Peterson Periodontics
 date: 2023-05-20
 description: Peterson Periodontics continues a family legacy of periodontal care in San Diego, with compassionate care, a comforting setting and a full range of periodontal services.
+author: Peterson Periodontics
 ---
 ## Continuing a Family Legacy
 

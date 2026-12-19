@@ -2,6 +2,7 @@
 title: Unlocking Smiles: Exploring Surgically Facilitated Orthodontic Treatment
 date: 2024-04-22
 description: What surgically facilitated orthodontic treatment (SFOT) is, how the periodontist and orthodontist work together, and who it can help.
+author: Peterson Periodontics
 ---
 In the world of orthodontics, innovation is constantly reshaping the landscape of dental care. Surgically facilitated orthodontic treatment (SFOT) stands at the forefront of this evolution, offering new possibilities for patients seeking transformative results. Let's delve into what SFOT entails, its benefits, and why it's becoming an increasingly popular option.
 
