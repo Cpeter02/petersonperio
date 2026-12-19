@@ -7,7 +7,7 @@ export default async function handler(request) {
   const patientFirst    = clean(data.patientFirst, 80);
   const patientLast     = clean(data.patientLast, 80);
   const patientPhone    = clean(data.patientPhone, 40);
-  const patientDOB      = clean(data.patientDOB, 20);
+  // Date of birth and reason for referral are checked but left out of the email for patient privacy.
   const referredFor     = clean(data.referredFor, 600);
   const teeth           = clean(data.teeth, 200);
   const xray            = clean(data.xray, 60);
@@ -41,12 +41,11 @@ export default async function handler(request) {
             <table style="width:100%;border-collapse:collapse;margin-bottom:28px;">
               <tr><td style="padding:8px 0;border-bottom:1px solid #e8e4dc;color:#9c7d52;font-size:0.75rem;text-transform:uppercase;width:160px;">Patient Name</td><td style="padding:8px 0;border-bottom:1px solid #e8e4dc;">${e(patientFirst)} ${e(patientLast)}</td></tr>
               <tr><td style="padding:8px 0;border-bottom:1px solid #e8e4dc;color:#9c7d52;font-size:0.75rem;text-transform:uppercase;">Phone</td><td style="padding:8px 0;border-bottom:1px solid #e8e4dc;">${e(patientPhone)}</td></tr>
-              <tr><td style="padding:8px 0;border-bottom:1px solid #e8e4dc;color:#9c7d52;font-size:0.75rem;text-transform:uppercase;">Date of Birth</td><td style="padding:8px 0;border-bottom:1px solid #e8e4dc;">${e(patientDOB) || '—'}</td></tr>
             </table>
+            <p style="font-size:0.82rem;color:#6b6b67;line-height:1.6;margin:-12px 0 28px;">For privacy, the patient's date of birth and reason for referral are not included in this email. Please confirm them with the referring office.</p>
 
             <h2 style="font-family:Georgia,serif;font-size:1.1rem;font-weight:400;color:#1a1a18;margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid #e8e4dc;">Referral Details</h2>
             <table style="width:100%;border-collapse:collapse;margin-bottom:28px;">
-              <tr><td style="padding:8px 0;border-bottom:1px solid #e8e4dc;color:#9c7d52;font-size:0.75rem;text-transform:uppercase;width:160px;">Referred For</td><td style="padding:8px 0;border-bottom:1px solid #e8e4dc;">${e(referredFor)}</td></tr>
               <tr><td style="padding:8px 0;border-bottom:1px solid #e8e4dc;color:#9c7d52;font-size:0.75rem;text-transform:uppercase;">Tooth Number(s)</td><td style="padding:8px 0;border-bottom:1px solid #e8e4dc;">${e(teeth)}</td></tr>
               <tr><td style="padding:8px 0;border-bottom:1px solid #e8e4dc;color:#9c7d52;font-size:0.75rem;text-transform:uppercase;">X-Rays</td><td style="padding:8px 0;border-bottom:1px solid #e8e4dc;">${e(xray)}</td></tr>
             </table>
