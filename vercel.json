@@ -19,12 +19,22 @@
     },
     {
       "source": "/for-patients/blog",
-      "destination": "/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/enhancing-oral-health-the-role-of-allografts-in-recession-treatment",
+      "destination": "/blog",
       "permanent": false
     },
     {
-      "source": "/blog/:slug*",
-      "destination": "/",
+      "source": "/blog/unlocking-smiles-exploring-surgically-facilitated-orthodontic-treatment",
+      "destination": "/blog",
+      "permanent": false
+    },
+    {
+      "source": "/blog/welcome-to-peterson-periodontics",
+      "destination": "/blog",
       "permanent": false
     },
     {
@@ -79,6 +89,15 @@
     }
   ],
   "headers": [
+    {
+      "source": "/blog/feed.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/rss+xml; charset=utf-8"
+        }
+      ]
+    },
     {
       "source": "/(.*)",
       "headers": [
