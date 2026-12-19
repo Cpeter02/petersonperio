@@ -16,7 +16,7 @@
   <meta property="og:image" content="https://www.petersonperio.com/staff.jpeg"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta property="article:published_time" content="2023-05-20"/>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Welcome to Peterson Periodontics","description":"Peterson Periodontics continues a family legacy of periodontal care in San Diego, with compassionate care, a comforting setting and a full range of periodontal services.","datePublished":"2023-05-20","author":{"@type":"Person","name":"Peterson Periodontics"},"publisher":{"@type":"Dentist","name":"Peterson Periodontics","url":"https://www.petersonperio.com"},"image":"https://www.petersonperio.com/staff.jpeg","mainEntityOfPage":"https://www.petersonperio.com/blog/welcome-to-peterson-periodontics"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Welcome to Peterson Periodontics","description":"Peterson Periodontics continues a family legacy of periodontal care in San Diego, with compassionate care, a comforting setting and a full range of periodontal services.","datePublished":"2023-05-20","author":{"@type":"Organization","name":"Peterson Periodontics"},"publisher":{"@type":"Dentist","name":"Peterson Periodontics","url":"https://www.petersonperio.com"},"image":"https://www.petersonperio.com/staff.jpeg","mainEntityOfPage":"https://www.petersonperio.com/blog/welcome-to-peterson-periodontics"}</script>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="/styles.css"/>
   <style>
@@ -50,6 +50,9 @@
     .post-item h2 a:hover { color: var(--bronze); }
     .post-item p { font-size: 1rem; line-height: 1.8; color: var(--mid-gray); max-width: 680px; }
     .read-more { display: inline-block; margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bronze); text-decoration: none; }
+    .post-by { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mid-gray); }
+    .author-card { display: grid; grid-template-columns: 240px 1fr; gap: 48px; align-items: start; margin-bottom: 56px; max-width: 1000px; }
+    .author-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; }
     .empty { font-size: 1.05rem; line-height: 1.85; color: var(--mid-gray); max-width: 680px; }
     @media (max-width: 1024px) {
       .page-header { padding: 130px 40px 56px; }
@@ -59,6 +62,8 @@
       .page-header { padding: 120px 28px 48px; }
       .page { padding: 48px 28px 64px; }
       .post-item h2 { font-size: 1.6rem; }
+      .author-card { grid-template-columns: 1fr; gap: 28px; }
+      .author-card img { max-width: 280px; }
     }
   </style>
 </head>

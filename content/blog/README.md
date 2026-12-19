@@ -19,3 +19,7 @@ Then write the post. Use `## ` for a section heading, `- ` for a bullet list,
 
 After adding or changing a post, run `node scripts/build-blog.mjs` from the repo
 root and commit both the Markdown file and the files it updates in `blog/`.
+
+For a post by Dr. Hunt, set `author: Dr. Carson Hunt`. His byline then links to his
+page at /blog/dr-hunt, which lists his posts. Author pages are set up in
+`authors.json`. Posts in Dr. Hunt's name go up only after Dr. Hunt has reviewed them.
